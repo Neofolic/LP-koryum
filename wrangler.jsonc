@@ -1,10 +1,14 @@
 {
   "name": "lp-koryum",
   "compatibility_date": "2026-11-01",
+  // /api/lead repassa o formulário ao CRM; o resto é arquivo estático
+  "main": "worker/index.js",
   // roda o build antes de cada deploy (o painel está com "Comando da build: Nenhum")
   "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // /obrigado e outras rotas caem no index.html
     "not_found_handling": "single-page-application"
   }

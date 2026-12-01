@@ -23,7 +23,7 @@ export const VIDEO_URL = '';
 
 // Formulário "Falar com um especialista".
 // WEBHOOK_URL: endereço que recebe os dados (POST em JSON). Vazio = não envia nada e só segue para a confirmação (modo de teste).
-export const WEBHOOK_URL = '';
+export const WEBHOOK_URL = '/api/lead';
 // Página de confirmação depois do envio. No site publicado é /obrigado (a Cloudflare Pages entrega o mesmo app nesse endereço).
 export const CONFIRMACAO_URL = '/obrigado';
 // Link da Política de privacidade, exigido pela LGPD ao coletar dados. Precisa existir antes de publicar.
