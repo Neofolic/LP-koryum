@@ -1,5 +1,5 @@
 // Número do WhatsApp do especialista: só dígitos, com 55 e DDD. Ex.: '5585999999999'.
-// Vazio, o botão abre o WhatsApp para a pessoa escolher o contato.
+// Vazio, o botão "Falar agora no WhatsApp" da confirmação não aparece.
 export const WHATSAPP_NUMBER = '';
 export const WHATSAPP_MESSAGE = 'Olá! Quero conhecer o Koryum para a minha clínica.';
 export const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;

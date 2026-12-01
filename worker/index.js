@@ -1,6 +1,7 @@
 // Recebe o formulário em /api/lead e repassa ao CRM assinado (HMAC-SHA256 hex no header x-deskcomm-signature).
 // A URL e a chave ficam nos secrets do Worker (CRM_WEBHOOK_URL, CRM_WEBHOOK_SECRET), nunca no front.
-const CAMPOS = ['nome', 'email', 'whatsapp', 'ddi', 'instagram', 'segmento', 'profissionais', 'origem', 'plano_interesse', 'enviado_em'];
+const CAMPOS = ['nome', 'email', 'instagram', 'segmento', 'profissionais', 'plano_interesse'];
+const ORIGEM = ['pagina', 'referencia', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
 
 async function hmacHex(segredo, corpo) {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(segredo), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -16,13 +17,21 @@ async function lead(request, env) {
   let entrada;
   try { entrada = await request.json(); } catch { return json({ ok: false }, 400); }
   const dados = {};
-  for (const c of CAMPOS) if (entrada[c] != null) dados[c] = String(entrada[c]).slice(0, 300);
-  if (!dados.nome || !dados.email) return json({ ok: false }, 400);
-  dados.telefone = dados.whatsapp;
+  for (const c of CAMPOS) if (entrada[c]) dados[c] = String(entrada[c]).slice(0, 300);
+  if (!dados.nome || !dados.email || !entrada.whatsapp) return json({ ok: false }, 400);
+  dados.telefone = '+' + String(entrada.whatsapp).replace(/\D/g, '');
+  // origem vem como objeto (UTMs, página); o CRM só entende campos simples, então achata
+  const o = entrada.origem && typeof entrada.origem === 'object' ? entrada.origem : {};
+  for (const c of ORIGEM) if (o[c]) dados[c] = String(o[c]).slice(0, 500);
   const corpo = JSON.stringify(dados);
   const r = await fetch(env.CRM_WEBHOOK_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-deskcomm-signature': await hmacHex(env.CRM_WEBHOOK_SECRET, corpo) },
+    headers: {
+      'Content-Type': 'application/json',
+      'User-Agent': request.headers.get('User-Agent') || 'koryum-lp',
+      'X-Forwarded-For': request.headers.get('CF-Connecting-IP') || '',
+      Referer: dados.pagina || request.headers.get('Referer') || '',
+      'x-deskcomm-signature': await hmacHex(env.CRM_WEBHOOK_SECRET, corpo) },
     body: corpo,
   });
   return json({ ok: r.ok, crm_status: r.status }, r.ok ? 200 : 502);
