@@ -9,6 +9,7 @@ import Recursos from './components/Recursos.jsx';
 import Hero from './components/Hero.jsx';
 import LeadModal from './components/LeadModal.jsx';
 import Obrigado from './components/Obrigado.jsx';
+import Termos from './components/Termos.jsx';
 import Precos from './components/Precos.jsx';
 import Rodape from './components/Rodape.jsx';
 import VideoModal from './components/VideoModal.jsx';
@@ -50,6 +51,7 @@ export default function App() {
     };
   }, []);
 
+  if (/\/termos\/?$/.test(window.location.pathname)) return <Termos />;
   if (confirmacao) return <Obrigado />;
 
   return (

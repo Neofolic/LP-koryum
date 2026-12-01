@@ -3003,3 +3003,17 @@ main { overflow-x: hidden; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .kt-troca, .kt-selo { animation: none; }
 }
+
+/* Termos de uso e Política de privacidade (/termos) */
+.termos { background: #fff; color: #1a1a1a; min-height: 100vh; padding: 32px 16px 80px; }
+.termos__topo { max-width: 760px; margin: 0 auto 40px; }
+.termos__texto { max-width: 760px; margin: 0 auto; font-size: 16px; line-height: 1.7; }
+.termos__texto h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.02em; }
+.termos__data { color: #6b6b6b; font-size: 14px; margin: 0 0 16px; }
+.termos__indice { font-size: 15px; margin-bottom: 40px; }
+.termos__texto h2 { font-size: 26px; margin: 56px 0 8px; scroll-margin-top: 24px; letter-spacing: -0.01em; }
+.termos__texto h3 { font-size: 17px; margin: 28px 0 6px; }
+.termos__texto p, .termos__texto li { color: #3a3a3a; }
+.termos__texto ul { padding-left: 20px; }
+.termos__texto a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.termos__voltar { margin-top: 56px; }

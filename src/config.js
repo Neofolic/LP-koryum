@@ -27,10 +27,10 @@ export const WEBHOOK_URL = '/api/lead';
 // Página de confirmação depois do envio. No site publicado é /obrigado (a Cloudflare Pages entrega o mesmo app nesse endereço).
 export const CONFIRMACAO_URL = '/obrigado';
 // Link da Política de privacidade, exigido pela LGPD ao coletar dados. Precisa existir antes de publicar.
-export const POLITICA_URL = '';
+export const POLITICA_URL = '/termos#privacidade';
 
 // Rodapé. Os itens só aparecem quando preenchidos.
-export const TERMOS_URL = '';
+export const TERMOS_URL = '/termos';
 // Razão social e CNPJ da empresa dona do Koryum (boa prática e exigência para quem coleta dados e vende online)
 export const EMPRESA = { razaoSocial: '', cnpj: '' };
 
